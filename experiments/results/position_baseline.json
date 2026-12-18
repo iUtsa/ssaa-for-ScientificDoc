@@ -1,0 +1,12 @@
+{
+  "arxiv": {
+    "n_tokens": 455280,
+    "position_only_acc": 0.7958706729924442,
+    "majority_acc": 0.5030311017395889
+  },
+  "pubmed": {
+    "n_tokens": 508876,
+    "position_only_acc": 0.6758562007247345,
+    "majority_acc": 0.6326590367790975
+  }
+}

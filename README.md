@@ -6,9 +6,9 @@ citations) improves cross-domain language modeling of scientific text.
 
 ## Summary
 
-We train decoder-only language models that differ **only** in their attention, on the same arXiv
-data, at two sizes (12M and 206M parameters, 3 seeds each), and test them on five sets at
-increasing distance from the training data.
+Decoder-only language models that differ **only** in their attention are trained on the same arXiv
+data (the first 512 tokens of 10,200 articles, about 5.2M tokens) at two sizes (12M and 206M
+parameters, 3 seeds each) and tested on five sets at increasing distance from the training data.
 
 | Variant | Attention |
 |---|---|
@@ -19,16 +19,18 @@ increasing distance from the training data.
 
 **Findings**
 
-1. **Learned content-based sparse attention lowers perplexity relative to dense attention at both
-   sizes**: 3.7–4.0% in-domain and 2.8–5.3% on held-out computer science, mathematics and PubMed
-   text, for every seed and test set. Fixed sparse attention gives no consistent gain.
-2. **Conditioning the selection on document structure gives no further gain.** At 206M, SSAA is
-   equivalent to content-only selection within ±1% on all five test sets (90% bootstrap CI), and
-   replacing its structural input with neutral or shuffled values changes perplexity by less than
-   0.05%.
-3. **Two likely reasons:** the 512-token window contains little structure (96.8% of training
-   tokens are abstract or introduction), and a linear probe shows that every variant encodes
-   section identity without explicit metadata.
+1. **Learned content-based sparse attention gives the largest gain.** Relative to dense attention
+   it lowers perplexity at both sizes by 3.7–4.0% in-domain and by 2.8–5.3% on held-out computer
+   science, mathematics and PubMed text, for every seed and test set. Fixed sparse attention gives
+   no consistent gain.
+2. **Structure adds nothing on top of content.** At 206M, SSAA is equivalent to content-only
+   selection within ±1% on all five test sets under document resampling (90% bootstrap CI; with
+   seeds as the unit, the 90% t-interval is within ±3.4% and includes zero). Replacing its
+   structural input with neutral or shuffled values changes perplexity by less than 0.05%.
+3. **Two likely reasons:** the 512-token window holds little structure (96.8% of training
+   tokens are abstract or introduction), and a linear probe finds section identity, mainly the
+   abstract–introduction distinction, in every variant's hidden states without explicit metadata.
+   The probe beats a position-only baseline by 12–22 points.
 
 ## Figures
 
@@ -115,6 +117,10 @@ Accuracy (%) of a logistic-regression probe on frozen final-layer states (mean o
 | M3 Content | 93.3 | 84.3 | 94.8 | 89.8 |
 | M4 SSAA | 93.4 | 83.8 | 94.6 | 89.0 |
 | Majority class | 50.3 | 63.3 | 50.3 | 63.3 |
+| Position only | 79.6 | 67.6 | 79.6 | 67.6 |
+
+The position-only baseline gives each position in the window its most frequent section among the
+probe's training tokens (`experiments/position_baseline.py`, `experiments/results/position_baseline.json`).
 
 ## Data
 
@@ -175,6 +181,7 @@ experiments/
   eval_medium.py                 206M test evaluation incl. neutral / shuffled structure controls
   eval_tiny_controls.py          12M structure controls
   section_probe.py               probe utilities; section_probe_12m.py / section_probe_medium.py run it
+  position_baseline.py           position-only baseline for the section probe
   run_medium_eval.py             206M evaluation followed by the probe
   struct_params_medium.py        learned structural parameters of the 206M SSAA models
   analyze_medium.py              206M bootstrap statistics, equivalence tests and summary
@@ -223,6 +230,7 @@ for n in 2550 5100; do for s in 42 123 7; do for v in M3 M4; do
   python experiments/train_tiny_transfer.py --variant $v --seed $s --n_train $n; done; done; done
 python experiments/eval_tiny_controls.py
 python experiments/section_probe_12m.py
+python experiments/position_baseline.py
 ```
 
 **4. 206M experiments:**
