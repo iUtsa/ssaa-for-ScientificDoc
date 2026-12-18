@@ -1,0 +1,10 @@
+{
+ "description": "Jensen-Shannon divergence between unigram token distributions of each test set and the training set (first 512 tokens per document).",
+ "jsd": {
+  "arxiv_test": 0.019065798312149634,
+  "physics_clean": 0.025328417148852624,
+  "arxiv_cs_heldout": 0.07583286710421255,
+  "arxiv_math_heldout": 0.09774703602693413,
+  "pubmed_clean": 0.21222490292741156
+ }
+}

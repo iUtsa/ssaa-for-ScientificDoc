@@ -1,0 +1,152 @@
+{
+ "train": {
+  "docs_by_num_sections_in_window": {
+   "1": 405,
+   "2": 8948,
+   "3": 828,
+   "4": 19
+  },
+  "token_share_by_section": {
+   "abstract": 0.4569,
+   "intro": 0.5108,
+   "methods": 0.0096,
+   "results": 0.01,
+   "conclusion": 0.0108,
+   "untagged": 0.002
+  },
+  "mean_nonpad_tokens": 508.5142156862745
+ },
+ "arxiv_test": {
+  "docs_by_num_sections_in_window": {
+   "1": 41,
+   "2": 798,
+   "3": 61
+  },
+  "token_share_by_section": {
+   "abstract": 0.4683,
+   "intro": 0.5019,
+   "methods": 0.0102,
+   "results": 0.0101,
+   "conclusion": 0.0076,
+   "untagged": 0.002
+  },
+  "mean_nonpad_tokens": 508.8888888888889
+ },
+ "pubmed_source": {
+  "docs_by_num_sections_in_window": {
+   "0": 479,
+   "1": 126,
+   "2": 325,
+   "3": 68,
+   "4": 2
+  },
+  "token_share_by_section": {
+   "abstract": 0.4822,
+   "intro": 0.3083,
+   "methods": 0.0394,
+   "results": 0.0031,
+   "conclusion": 0.0786,
+   "untagged": 0.0884
+  },
+  "mean_nonpad_tokens": 244.813
+ },
+ "physics_source": {
+  "docs_by_num_sections_in_window": {
+   "1": 68,
+   "2": 868,
+   "3": 61,
+   "4": 3
+  },
+  "token_share_by_section": {
+   "abstract": 0.4859,
+   "intro": 0.4885,
+   "methods": 0.0078,
+   "results": 0.0058,
+   "conclusion": 0.0101,
+   "untagged": 0.002
+  },
+  "mean_nonpad_tokens": 510.723
+ },
+ "arxiv_cs_heldout": {
+  "docs_by_num_sections_in_window": {
+   "1": 28,
+   "2": 928,
+   "3": 44
+  },
+  "token_share_by_section": {
+   "abstract": 0.4698,
+   "intro": 0.5143,
+   "methods": 0.0076,
+   "results": 0.003,
+   "conclusion": 0.0033,
+   "untagged": 0.002
+  },
+  "mean_nonpad_tokens": 512.0
+ },
+ "arxiv_math_heldout": {
+  "docs_by_num_sections_in_window": {
+   "1": 26,
+   "2": 937,
+   "3": 37
+  },
+  "token_share_by_section": {
+   "abstract": 0.3757,
+   "intro": 0.6138,
+   "methods": 0.0021,
+   "results": 0.0047,
+   "conclusion": 0.0018,
+   "untagged": 0.002
+  },
+  "mean_nonpad_tokens": 512.0
+ },
+ "arxiv_physics_heldout": {
+  "docs_by_num_sections_in_window": {
+   "1": 47,
+   "2": 904,
+   "3": 49
+  },
+  "token_share_by_section": {
+   "abstract": 0.4997,
+   "intro": 0.48,
+   "methods": 0.0072,
+   "results": 0.0085,
+   "conclusion": 0.0026,
+   "untagged": 0.002
+  },
+  "mean_nonpad_tokens": 512.0
+ },
+ "physics_clean": {
+  "docs_by_num_sections_in_window": {
+   "1": 64,
+   "2": 823,
+   "3": 57,
+   "4": 3
+  },
+  "token_share_by_section": {
+   "abstract": 0.4849,
+   "intro": 0.4903,
+   "methods": 0.0073,
+   "results": 0.0054,
+   "conclusion": 0.0101,
+   "untagged": 0.002
+  },
+  "mean_nonpad_tokens": 510.65153115100316
+ },
+ "pubmed_clean": {
+  "docs_by_num_sections_in_window": {
+   "1": 30,
+   "2": 817,
+   "3": 152,
+   "4": 1
+  },
+  "token_share_by_section": {
+   "abstract": 0.6308,
+   "intro": 0.2908,
+   "methods": 0.0257,
+   "results": 0.0039,
+   "conclusion": 0.0469,
+   "untagged": 0.002
+  },
+  "mean_nonpad_tokens": 512.0
+ }
+}
